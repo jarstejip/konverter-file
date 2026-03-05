@@ -1,0 +1,28 @@
+# File & direktori yang tidak perlu diupload ke server
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.env
+*.log
+app.log
+
+# Folder upload & hasil konversi (jangan commit file user!)
+static/uploads/
+static/converted/
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

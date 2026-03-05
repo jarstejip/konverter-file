@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="KonverterX – Konversi file PDF ke DOCX dan DOCX ke PDF secara gratis, cepat, dan aman langsung di browser Anda."
+    />
+    <meta name="robots" content="index, follow" />
+    <title>KonverterX – Konverter PDF & DOCX Online</title>
+    <link rel="icon" href="/static/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <!-- ═══ BACKGROUND PARTICLES ═══ -->
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-inner">
+        <a class="nav-brand" href="/">
+          <img src="/static/logo.png" alt="KonverterX Logo" class="nav-logo" />
+          <span class="brand-text"
+            >Konverter<span class="brand-x">X</span></span
+          >
+        </a>
+        <div class="nav-links">
+          <a href="#how" class="nav-link">Cara Pakai</a>
+          <a href="#features" class="nav-link">Fitur</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+        </div>
+        <span class="nav-badge">🔒 Aman &amp; Gratis</span>
+      </div>
+    </nav>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <div class="hero-badge animate-fadeup" style="--d: 0s">
+          ✨ Konversi Instan · Tanpa Daftar · 100% Gratis
+        </div>
+        <h1 class="hero-title animate-fadeup" style="--d: 0.1s">
+          Konversi File PDF &amp; DOCX<br />
+          <span class="gradient-text">Cepat, Mudah &amp; Aman</span>
+        </h1>
+        <p class="hero-sub animate-fadeup" style="--d: 0.2s">
+          Upload file Anda — kami tangani sisanya.<br />
+          File dihapus otomatis setelah 15 menit demi privasi Anda.
+        </p>
+
+        <!-- ─── CONVERTER CARD ─── -->
+        <div
+          class="converter-card animate-fadeup"
+          style="--d: 0.3s"
+          id="converterCard"
+        >
+          <!-- Mode Tabs -->
+          <div class="mode-tabs" role="tablist">
+            <button
+              id="tab-pdf2docx"
+              class="mode-tab active"
+              role="tab"
+              aria-controls="drop-zone"
+              aria-selected="true"
+              onclick="setMode('pdf2docx')"
+            >
+              <span class="tab-icon">📄→📝</span>
+              <span>PDF → DOCX</span>
+            </button>
+            <button
+              id="tab-docx2pdf"
+              class="mode-tab"
+              role="tab"
+              aria-controls="drop-zone"
+              aria-selected="false"
+              onclick="setMode('docx2pdf')"
+            >
+              <span class="tab-icon">📝→📄</span>
+              <span>DOCX → PDF</span>
+            </button>
+          </div>
+
+          <!-- Drop Zone -->
+          <div
+            class="drop-zone"
+            id="dropZone"
+            role="button"
+            tabindex="0"
+            aria-label="Drop file atau klik untuk memilih"
+            ondrop="handleDrop(event)"
+            ondragover="handleDragOver(event)"
+            ondragleave="handleDragLeave(event)"
+            onclick="document.getElementById('fileInput').click()"
+          >
+            <div class="drop-icon" id="dropIcon">
+              <svg
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  x="8"
+                  y="4"
+                  width="32"
+                  height="40"
+                  rx="4"
+                  fill="url(#g1)"
+                  opacity=".9"
+                />
+                <rect
+                  x="20"
+                  y="16"
+                  width="32"
+                  height="40"
+                  rx="4"
+                  fill="url(#g2)"
+                  opacity=".9"
+                />
+                <polyline
+                  points="32,52 32,62 28,58 32,62 36,58"
+                  stroke="white"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff4757" />
+                    <stop offset="100%" stop-color="#ff6b81" />
+                  </linearGradient>
+                  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2d98da" />
+                    <stop offset="100%" stop-color="#45aaf2" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="drop-title" id="dropTitle">
+              Seret &amp; Lepas File di Sini
+            </p>
+            <p class="drop-sub" id="dropSub">atau klik untuk memilih</p>
+            <p class="drop-hint" id="dropHint">
+              Format: <span id="acceptHint">PDF</span> · Maks. 20 MB
+            </p>
+            <input
+              type="file"
+              id="fileInput"
+              accept=".pdf"
+              style="display: none"
+              onchange="handleFileSelect(event)"
+            />
+          </div>
+
+          <!-- File Preview -->
+          <div class="file-preview hidden" id="filePreview">
+            <div class="preview-icon" id="previewIcon">📄</div>
+            <div class="preview-info">
+              <div class="preview-name" id="previewName">file.pdf</div>
+              <div class="preview-size" id="previewSize">0 KB</div>
+            </div>
+            <button
+              class="preview-remove"
+              id="removeBtn"
+              onclick="removeFile()"
+              aria-label="Hapus file"
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- Convert Button -->
+          <button
+            class="btn-convert"
+            id="convertBtn"
+            onclick="startConvert()"
+            disabled
+          >
+            <span class="btn-icon">⚡</span>
+            <span id="btnText">Konversi Sekarang</span>
+            <div class="btn-glow"></div>
+          </button>
+
+          <!-- Progress -->
+          <div class="progress-wrap hidden" id="progressWrap">
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-label" id="progressLabel">Memproses…</p>
+          </div>
+
+          <!-- Result -->
+          <div class="result-box hidden" id="resultBox">
+            <div class="result-check">✅</div>
+            <div class="result-info">
+              <p class="result-title">Konversi Berhasil!</p>
+              <p class="result-meta" id="resultMeta"></p>
+            </div>
+            <a class="btn-download" id="downloadBtn" href="#" download>
+              ⬇ Unduh File
+            </a>
+          </div>
+
+          <!-- Error -->
+          <div class="error-box hidden" id="errorBox">
+            <span class="error-icon">❌</span>
+            <span id="errorMsg">Terjadi kesalahan.</span>
+            <button class="error-close" onclick="hideError()">✕</button>
+          </div>
+        </div>
+        <!-- /converter-card -->
+
+        <!-- Security badges -->
+        <div class="security-badges animate-fadeup" style="--d: 0.5s">
+          <span class="badge">🔒 HTTPS Encrypted</span>
+          <span class="badge">🗑️ Auto-Delete 15 Menit</span>
+          <span class="badge">🛡️ Magic-Byte Validated</span>
+          <span class="badge">⚡ Rate Limited</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HOW IT WORKS ═══ -->
+    <section class="section" id="how">
+      <div class="section-inner">
+        <h2 class="section-title">Cara Menggunakan</h2>
+        <p class="section-sub">Tiga langkah mudah tanpa perlu mendaftar</p>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon">📁</div>
+            <h3>Pilih Mode</h3>
+            <p>Pilih apakah ingin mengkonversi PDF ke DOCX atau sebaliknya.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon">⬆</div>
+            <h3>Upload File</h3>
+            <p>
+              Seret &amp; lepas atau klik untuk memilih file. Maks ukuran 20 MB.
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon">⬇</div>
+            <h3>Unduh Hasil</h3>
+            <p>
+              Konversi selesai dalam hitungan detik. Klik tombol unduh untuk
+              menyimpan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FEATURES ═══ -->
+    <section class="section alt" id="features">
+      <div class="section-inner">
+        <h2 class="section-title">Mengapa KonverterX?</h2>
+        <p class="section-sub">
+          Dibangun dengan keamanan dan kenyamanan sebagai prioritas utama
+        </p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feat-icon" style="--c: #ff4757">🔒</div>
+            <h3>Keamanan Tinggi</h3>
+            <p>
+              Validasi magic-byte, sanitasi nama file, dan header keamanan HTTP
+              untuk melindungi server dan pengguna.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon" style="--c: #2ed573">🗑️</div>
+            <h3>Auto-Delete</h3>
+            <p>
+              File Anda dihapus otomatis setelah 15 menit dari server kami.
+              Privasi Anda terjaga sepenuhnya.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon" style="--c: #ffa502">⚡</div>
+            <h3>Konversi Cepat</h3>
+            <p>
+              Mesin konversi berbasis Python yang dioptimalkan mampu
+              mengkonversi dokumen dalam hitungan detik.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon" style="--c: #a29bfe">🌐</div>
+            <h3>Tanpa Instalasi</h3>
+            <p>
+              Berjalan sepenuhnya di browser. Tidak perlu menginstal software
+              tambahan apapun di perangkat Anda.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon" style="--c: #74b9ff">📶</div>
+            <h3>Rate Limiting</h3>
+            <p>
+              Sistem pembatasan request untuk mencegah penyalahgunaan dan
+              memastikan kestabilan layanan.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon" style="--c: #fd79a8">💯</div>
+            <h3>100% Gratis</h3>
+            <p>
+              Tanpa biaya, tanpa langganan, tanpa registrasi. Gunakan sebanyak
+              yang Anda butuhkan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section class="section" id="faq">
+      <div class="section-inner">
+        <h2 class="section-title">Pertanyaan Umum</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Apakah file saya aman?</summary>
+            <p>
+              Ya. File hanya disimpan sementara di server untuk dikonversi lalu
+              otomatis dihapus setelah 15 menit. Kami tidak membaca, menyimpan
+              permanen, atau membagikan konten file Anda.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Berapa ukuran maksimal file?</summary>
+            <p>
+              Ukuran maksimal yang dapat diunggah adalah
+              <strong>20 MB</strong> per file.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Format apa saja yang didukung?</summary>
+            <p>
+              Saat ini kami mendukung konversi <strong>PDF ↔ DOCX</strong>.
+              Dukungan format lain akan ditambahkan di masa mendatang.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Apakah perlu membuat akun?</summary>
+            <p>
+              Tidak perlu. KonverterX sepenuhnya gratis dan tidak memerlukan
+              registrasi atau login apapun.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Seberapa akurat hasil konversi?</summary>
+            <p>
+              Kami menggunakan library <code>pdf2docx</code> dan
+              <code>docx2pdf</code> yang merupakan standar industri. Akurasi
+              bergantung pada kompleksitas dokumen asli — dokumen dengan layout
+              sederhana akan mendapat hasil terbaik.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/static/logo.png" alt="KonverterX" class="footer-logo" />
+          <span class="brand-text"
+            >Konverter<span class="brand-x">X</span></span
+          >
+        </div>
+        <p class="footer-copy">
+          © 2025 KonverterX · Dibuat dengan ❤️ &amp; Python · File dihapus
+          otomatis dalam 15 menit
+        </p>
+        <p class="footer-warn">
+          ⚠ Jangan unggah dokumen yang mengandung data sensitif seperti kata
+          sandi atau informasi pribadi.
+        </p>
+      </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+  </body>
+</html>
