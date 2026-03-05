@@ -24,8 +24,17 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 # ──────────────────────────── CONFIG ──────────────────────────────
 BASE_DIR        = os.path.dirname(os.path.abspath(__file__))
-UPLOAD_FOLDER   = os.path.join(BASE_DIR, "static", "uploads")
-CONVERTED_FOLDER= os.path.join(BASE_DIR, "static", "converted")
+
+# Vercel serverless: filesystem read-only kecuali /tmp
+# Windows dev: pakai static/ lokal
+IS_VERCEL = os.environ.get("VERCEL") == "1"
+if IS_VERCEL:
+    UPLOAD_FOLDER    = "/tmp/konverterx_uploads"
+    CONVERTED_FOLDER = "/tmp/konverterx_converted"
+else:
+    UPLOAD_FOLDER    = os.path.join(BASE_DIR, "static", "uploads")
+    CONVERTED_FOLDER = os.path.join(BASE_DIR, "static", "converted")
+
 ALLOWED_EXTENSIONS = {"pdf", "docx"}
 MAX_FILE_SIZE   = 20 * 1024 * 1024   # 20 MB
 FILE_TTL        = 15 * 60            # 15 minutes in seconds

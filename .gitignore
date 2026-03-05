@@ -1,4 +1,5 @@
 # File & direktori yang tidak perlu diupload ke server
+.vercel/
 __pycache__/
 *.py[cod]
 *.pyo
